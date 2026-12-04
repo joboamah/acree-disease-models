@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acree-disease-models"
+version = "0.1.0"
+description = "Cercospora leaf spot and white mold risk models from the ACREE platform, as plain Python"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+acree-disease = "acree_disease.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+acree_disease = ["data/*.csv"]
