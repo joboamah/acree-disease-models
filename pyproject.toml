@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Cercospora leaf spot and white mold risk models from the ACREE platform, as plain Python"
 readme = "README.md"
 requires-python = ">=3.9"
+license = {text = "MIT"}
 dependencies = []
 
 [project.scripts]

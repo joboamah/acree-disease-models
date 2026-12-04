@@ -7,7 +7,7 @@ no logins, no network access, and no dependencies outside the Python standard li
 | Model | Status |
 |---|---|
 | **Cercospora leaf spot** (sugar beet), daily infection value, two-day value and risk | Complete. Step-for-step rebuild of the platform's algorithm, with its published infection table; checked against the platform's stored results (see *Validation*). |
-| **White mold** (Sclerotinia), weekly factor scores and a combined index | Generic. The platform's factor-scoring table is included; give any subset of its five factors and combine the scores by sum, mean or your own weights. The platform's own combination rule is **not known**, so results are not its index (see *White mold*). |
+| **White mold** (Sclerotinia), weekly factor scores and a combined index | Generic. The platform's factor-scoring table is included; give any subset of its five factors and combine the scores by sum, mean or your own weights. According to the project's 2020 and 2021 reports, the index was the weekly total score of the NebGuide G1786 worksheet (11 factors). The platform's stored table covers five of them, and the program that computed the index was not kept, so this package does not reproduce the stored 2020 values. |
 | **Any factor-scoring model** | `acree-disease score` runs the same engine on a scoring table of your own (any factors, any ranges). |
 
 ## Install and run
@@ -43,6 +43,9 @@ Other column names: `--timestamp-column`, `--rh-column`, `--temp-column`. Empty,
 Options: `--threshold` (humidity above which an hour counts as humid; default 80 %), `--timezone` (the local day and
 clock hours; default `America/Denver`), `--from` / `--to` (days to report; default all days with readings),
 `--table` (another infection table with the same columns).
+
+The platform's scripts grouped Dragino and METOS readings by UTC day and Colorado State University readings by
+local day; use `--timezone UTC` to reproduce the former.
 
 Include readings from the day before `--from` and the day after `--to` when you have them: each day's gap filling
 looks 5 hours into the neighbouring days, and the two-day value needs the two days before.
@@ -138,9 +141,9 @@ the factors present:
 | `--thresholds LOW,HIGH` | risk class: low (< LOW), moderate, high (> HIGH). None by default |
 
 Choose thresholds that fit the method you use (for example 2 and 3 on the mean). The platform showed risk classes at
-25 and 35 on its own weekly index, but how it combined the scores into that index is **not known**: no code that
-computed it survives, and a plain sum of the five scores is at most 18. Those thresholds are kept in the code only for
-reference (`white_mold.PLATFORM_THRESHOLDS`), and nothing here reproduces the platform's stored 2020 values.
+25 and 35 on its own weekly index. According to the project's 2020 and 2021 reports, the index was the weekly total score of the NebGuide G1786 worksheet (11 factors). The platform's stored table covers five of them, and the program that computed the index was not kept, so this package does not reproduce the stored 2020 values. A plain sum of the five
+scores is at most 18, so the 25 and 35 thresholds are kept in the code only for reference
+(`white_mold.PLATFORM_THRESHOLDS`).
 
 ### Your own scoring model
 
@@ -188,5 +191,6 @@ examples/                            synthetic inputs, their outputs, the genera
 ## Provenance
 
 The Cercospora algorithm was rebuilt from the ACREE platform's PHP implementation and its TypeScript port, and the two
-tables were exported from the platform's model tables. Before publishing, add a licence file and, if you want the
-package to be cited, a citation (`CITATION.cff`) with the model's original references.
+tables were exported from the platform's model tables.
+
+Licence: see LICENSE.

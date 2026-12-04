@@ -6,12 +6,14 @@ What is known from the ACREE platform:
 - a weekly white mold index, stored for the 2020 season with values of 21-34, and risk classes on it: below 25 low,
   25-35 moderate, above 35 high.
 
-What is NOT known: how the platform combined the factor scores into that index (no code survives, and a plain sum of
-the five scores is at most 18). So this module is generic:
+How the index was computed: according to the project's 2020 and 2021 reports, the index was the weekly total score
+of the NebGuide G1786 worksheet (11 factors). The platform's stored table covers five of them, and the program that
+computed the index was not kept, so this package does not reproduce the stored 2020 values (a plain sum of the five
+scores is at most 18). So this module is generic:
 - give any subset of the factors; the ones you leave out are skipped and reported;
 - combine with a plain sum (default), a mean, or weights of your choice;
-- risk classes are applied only with thresholds you choose; the platform's 25 / 35 belong to its own, unknown index
-  scale and are kept as PLATFORM_THRESHOLDS for reference only.
+- risk classes are applied only with thresholds you choose; the platform's 25 / 35 belong to the 11-factor worksheet
+  total and are kept as PLATFORM_THRESHOLDS for reference only.
 Nothing here claims to reproduce the stored 2020 values.
 """
 from __future__ import annotations
